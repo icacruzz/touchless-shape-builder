@@ -861,7 +861,7 @@ async function initMediaPipe() {
     );
     handLandmarker = await HandLandmarker.createFromOptions(vision, {
       baseOptions: {
-        modelAssetPath: "./hand_landmarker.task",
+        modelAssetPath: "./assets/models/hand_landmarker.task",
         delegate: "GPU",
       },
       runningMode: "VIDEO",
