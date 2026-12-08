@@ -1,0 +1,149 @@
+/* =========================================================
+   Touchless 2D Shape Studio — Dark Slate Glassmorphism
+   ========================================================= */
+
+:root {
+  --bg-obsidian: #090D16;
+  --glass-bg: rgba(17, 24, 39, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --accent-cyan: #38BDF8;
+  --accent-amber: #F59E0B;
+  --accent-emerald: #10B981;
+  --accent-coral: #EF4444;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Dot-matrix Blueprint Grid */
+.blueprint-grid {
+  background-image: radial-gradient(#1E293B 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Dock Buttons */
+.dock-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.dock-btn:hover,
+.dock-btn.dwell-hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+  transform: translateY(-1px);
+}
+
+.dock-btn-danger:hover,
+.dock-btn-danger.dwell-hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.55);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+  color: #FCA5A5;
+}
+
+/* Mode Toggle Switch */
+.mode-toggle-btn {
+  color: #94A3B8;
+}
+
+.mode-toggle-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+}
+
+/* 8 Curated Color Swatches */
+.color-swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
+}
+
+.color-swatch:hover,
+.color-swatch.dwell-hover {
+  transform: scale(1.1);
+}
+
+.color-swatch.active {
+  transform: scale(1.18);
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35), 0 0 16px rgba(56, 189, 248, 0.4);
+}
+
+/* Custom Range Slider */
+.studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+}
+
+.studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #38BDF8;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+}
+
+/* Virtual Cursor States */
+.cursor-hover {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
+}
+
+.cursor-point {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+}
+
+.cursor-pinch {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: #F59E0B !important;
+  border: 2px solid #FEF3C7;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.9);
+  transform: scale(0.9);
+}
+
+/* Toast Animation */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 0.22s ease-out forwards;
+}
